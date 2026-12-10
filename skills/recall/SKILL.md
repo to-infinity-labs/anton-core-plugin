@@ -1,6 +1,6 @@
 ---
 name: recall
-description: Searches what Anton Core knows — saved notes, decisions, documents, past sessions, and with --code where a code symbol is defined. Use for 'what do we know about X', 'what did I save about X', 'where is X defined', or loading context before non-trivial work.
+description: Searches what Anton Core knows — saved notes, decisions, documents, past sessions, and with --code where a code symbol is defined. Use for 'what do we know about X', 'what did I save about X', 'where is X defined', or loading what was decided or learned before work that could turn on it.
 allowed-tools: Bash
 ---
 
@@ -12,7 +12,7 @@ One ranked search over memory: meaning (vector), words (full text), the relation
 
 - "what do we know about X", "what did I save about X", "have we decided X before"
 - "where is X defined", "find the symbol X" (with `--code`)
-- Before non-trivial work, to build on what is known rather than rebuild it
+- Before work that could turn on something decided or learned earlier, to build on it rather than rebuild it
 - Resolving a name to an id for `callers`, `callees`, `impact`, `paths`, `cycles`, `update` or `remove`
 
 ## How

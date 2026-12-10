@@ -5,6 +5,12 @@ This file is the source of the notes published on each GitHub release.
 
 ## [Unreleased]
 
+## [5.2.1] - 2026-12-10
+
+### Fixed
+
+- **`report health` no longer warns `zero_yield` on passes written before 5.2.0.** A link, dream or validate pass row with no recorded `yield` reports `info` with reason `yield_unrecorded` instead of "spent and yielded nothing", so a store upgraded from 5.1.0 no longer turns `consolidation` to warning (ACG-70).
+
 ## [5.2.0] - 2026-12-10
 
 ### Added
@@ -1270,7 +1276,8 @@ update and keeps its binary.
   session start-up message names the command that will actually clear a held
   update rather than one that cannot.
 
-[Unreleased]: https://github.com/to-infinity-labs/anton-core-plugin/compare/v5.2.0...HEAD
+[Unreleased]: https://github.com/to-infinity-labs/anton-core-plugin/compare/v5.2.1...HEAD
+[5.2.1]: https://github.com/to-infinity-labs/anton-core-plugin/compare/v5.2.0...v5.2.1
 [5.2.0]: https://github.com/to-infinity-labs/anton-core-plugin/compare/v5.1.0...v5.2.0
 [5.1.0]: https://github.com/to-infinity-labs/anton-core-plugin/compare/v5.0.1...v5.1.0
 [5.0.1]: https://github.com/to-infinity-labs/anton-core-plugin/compare/v4.1.2...v5.0.1

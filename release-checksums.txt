@@ -22,3 +22,7 @@ v5.2.1  ee71d3aaada1b8b8a64a54c0e7629bfe6d0dffd48ca068887bc932b7ea2f3dbe  anton-
 v5.2.1  55c10ded6c22f28f209199319e4dc359f55170f4ae2eebbe55a1c298ce49bc49  anton-core-v5.2.1-darwin-arm64
 v5.2.1  d04239174c6120b89946b3812d40fafddf6b1556e33caac6cd058b43c7cb1794  anton-core-v5.2.1-linux-amd64
 v5.2.1  27dcb6e1379fae97512e90b2c82a49fbeea7dd2afbeccbedbf1da6170135363c  anton-core-v5.2.1-linux-arm64
+v5.3.0  232e903d22105c7676e5d9d71c4adef5016131a190052b8149e6c4b669fe2863  anton-core-v5.3.0-darwin-amd64
+v5.3.0  14dd4db7d5891545f5e5406985daf84999ea0e05cecefd81b0fdd55553b866bd  anton-core-v5.3.0-darwin-arm64
+v5.3.0  f871901e5cde57c014f75a7f7460e9c57ba7230a397c877b590172091376d866  anton-core-v5.3.0-linux-amd64
+v5.3.0  4a8edd23dfa05a4d139429b7dba2d0d8fced4b11c390dd8141857f71c3168dc5  anton-core-v5.3.0-linux-arm64

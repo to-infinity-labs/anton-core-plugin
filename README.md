@@ -157,6 +157,7 @@ each off (a config key is set with `anton config set --key <key> --value false`)
   are related, and checking often-recalled memories against your repos. Off: `headless.enabled`, which stubs these passes out. Each pass stops at
   a dollar cap:
   - `summarize.max_budget_usd` (default $1.00) per session summary
+  - `extractor.max_budget_usd` (default $2.00) per extraction
   - `session_intelligence.deep_analysis_max_budget_usd` (default $2.00) per deep analysis
   - `link.max_budget_usd` (default $5.00) per linking pass
   - `dream.max_budget_usd` (default $5.00) per theme pass

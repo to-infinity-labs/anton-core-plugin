@@ -5,6 +5,28 @@ This file is the source of the notes published on each GitHub release.
 
 ## [Unreleased]
 
+## [5.3.0] - 2026-12-11
+
+### Added
+
+- **Extraction has a dollar cap.** Each extraction call stops at `extractor.max_budget_usd` (default $2.00), where it had only a timeout. Content whose call reaches the cap is kept as a stub tagged `extraction_rejected_permanent`, its reason naming the cap and the key; after raising the cap, `maintenance reset --target extraction-rejected` sends it again. A cap of 0 or below is refused and no call is made (ACG-72).
+
+### Changed
+
+- **On Codex a scanned PDF is refused up front.** Codex cannot read a PDF attachment: given one, it shells out to convert the file and spends its tokens on a script instead of reading it. OCR of a scanned PDF on Codex now fails before any call with a named reason, recorded as a `HEADLESS_DOCUMENT_REFUSED` event of kind `unsupported`; that file's import fails with the reason and the rest of a bulk import carries on. Set `headless.runner` to `claude` to OCR scanned PDFs (ACG-72).
+
+### Fixed
+
+- **Background jobs on Codex run again for ChatGPT-account logins.** Every job's default `*.codex_model` was `gpt-5.5`, which Codex refuses for a ChatGPT-account login, so extraction, summaries, linking, themes, validation and deep analysis all failed on Codex. The default is now `gpt-6.2-sol`, available on both ChatGPT and API-key logins and priced at OpenAI's published rates so every spend cap still applies; a model you set stays as set (ACG-72).
+- **Dream synthesis no longer asks for item ids it never sends.** Its request asked the model for the member item ids and keywords. The prompt carries only the members' text, and the theme links the cluster's own members and stores no keywords. Since 5.2.0 the model reported the missing ids as an `input` problem, so most clusters were skipped, billed and re-sent on the next pass (44 of 71 on one store). Synthesis now asks for a title and a summary only (ACG-72).
+- **A dream synthesis answer with no title is no longer dropped silently.** It is skipped and logged, its payload is stashed as `schema_invalid`, and it counts toward the pass's consecutive-failure stop, so a model that keeps omitting the title stops the pass instead of spending the budget (ACG-72).
+- **Scanned PDFs on Claude no longer need poppler.** OCR gave the model the file's path for its Read tool to open, which needs poppler's `pdftoppm` for a PDF, so on a machine without poppler every scanned PDF failed. The PDF is now attached to the request and read whole, within the API's limits of 32 MB per request and 600 pages (100 on a 200K-context model such as `claude-haiku-4-5`). A file over either limit, or one that cannot be parsed to count its pages, is refused before any call, its error naming the limit and the fix, and writes a `HEADLESS_DOCUMENT_REFUSED` event (ACG-72).
+- **Link and dream no longer pay the model to judge text they failed to read.** A failed read of the items' text is the pass's error, never a call over blank text; link books no batch or attempt for it, so the pairs are offered again on the next pass (ACG-72).
+
+### Security
+
+- Built with Go 1.27.5 and `golang.org/x/net` v0.64.0, fixing the HTTP/2 advisories GO-2026-7051 and GO-2026-7052.
+
 ## [5.2.1] - 2026-12-10
 
 ### Fixed
@@ -1276,7 +1298,8 @@ update and keeps its binary.
   session start-up message names the command that will actually clear a held
   update rather than one that cannot.
 
-[Unreleased]: https://github.com/to-infinity-labs/anton-core-plugin/compare/v5.2.1...HEAD
+[Unreleased]: https://github.com/to-infinity-labs/anton-core-plugin/compare/v5.3.0...HEAD
+[5.3.0]: https://github.com/to-infinity-labs/anton-core-plugin/compare/v5.2.1...v5.3.0
 [5.2.1]: https://github.com/to-infinity-labs/anton-core-plugin/compare/v5.2.0...v5.2.1
 [5.2.0]: https://github.com/to-infinity-labs/anton-core-plugin/compare/v5.1.0...v5.2.0
 [5.1.0]: https://github.com/to-infinity-labs/anton-core-plugin/compare/v5.0.1...v5.1.0

@@ -8,11 +8,6 @@ allowed-tools: Bash
 
 One read-only rollup for a day or a week: the operator's open tasks across every group, the team's split, overdue and due-today slices, what was completed, recent saves, searches that found nothing, session counters and model-token spend.
 
-## When to use
-
-- "give me my daily briefing", "what's on my plate", "what's due today"
-- "morning summary", "weekly recap", "upcoming tasks"
-
 ## How
 
 Run the command that fits with Bash, then answer from what it prints. Never answer before it has run: what the store holds is unknown until it does.

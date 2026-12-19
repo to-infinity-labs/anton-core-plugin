@@ -8,11 +8,6 @@ allowed-tools: Bash
 
 Deletes one memory item and everything hanging off it — its search entries, vectors, tags, edges and stored file. Irreversible, so it previews and confirms first.
 
-## When to use
-
-- "forget the note titled X", "forget this", "remove that from memory"
-- "delete <id>", undoing a prior `save`
-
 ## How
 
 Run the command that fits with Bash, then answer from what it prints. Never answer before it has run: what the store holds is unknown until it does.
@@ -25,7 +20,7 @@ anton item delete --id <id>
 
 1. **Resolve.** Given an id, use it. Given a title or keyword, run the recall and show the hits as a numbered list (id, type, title); take the operator's pick. With a single exact title match, still show it and confirm.
 2. **Preview.** Run the `--dry-run` and tell the operator what will go.
-3. **Delete** on their confirmation. To correct a record rather than lose it, use the [update](../update/SKILL.md) skill instead.
+3. **Delete** on their confirmation. To correct a record rather than lose it, use [save](../save/SKILL.md) instead.
 
 ## Output
 

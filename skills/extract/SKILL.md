@@ -1,18 +1,12 @@
 ---
 name: extract
-description: Pulls action items, decisions, key points and open questions out of meeting notes, a transcript or a document. Use for 'pull the action items out of these notes', 'what did we decide' or 'extract tasks from this'.
+description: Pulls action items, decisions, key points and open questions out of supplied meeting notes, a transcript or a document. Use for 'pull the action items out of these notes', 'what did we decide in this transcript' or 'extract tasks from this doc'.
 allowed-tools: Bash
 ---
 
 ## What it does
 
 Reads unstructured content and returns its action items, decisions, key points and open questions. Each action item is marked for whether it belongs to the operator.
-
-## When to use
-
-- "pull the action items out of these notes", "extract tasks from this"
-- "what did we decide", "what are the key points", "what are my to-dos from this meeting"
-- A transcript, meeting notes or a pasted document to turn into structured items
 
 ## How
 

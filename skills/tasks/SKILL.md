@@ -1,18 +1,12 @@
 ---
 name: tasks
-description: Adds, lists, completes and updates the operator's own to-dos and reminders, kept in Anton Core across sessions. Use for 'remind me to … next Friday', 'add a task', 'I need to …', 'what tasks do I have open' or 'mark that done'. These are the operator's tasks, not this session's work list, and a reminder is a dated to-do, not a scheduled agent run.
+description: Adds, lists, completes and updates the operator's own to-dos and dated reminders in Anton Core. Use for 'remind me to … next Friday', 'add a task', 'what tasks do I have open' or 'mark that done'; not this session's work list or a scheduled agent run.
 allowed-tools: Bash
 ---
 
 ## What it does
 
 The operator's task list: add, list, update and complete tasks, and pull the overdue, due-today and reminder slices. Tasks the transcript pipeline extracts land in the same store.
-
-## When to use
-
-- "remind me to X next Friday", "add a task", "todo", "I need to X"
-- "what tasks do I have open", "what's overdue", "mark that done"
-- After `extract` returns action items the operator owns
 
 ## How
 

@@ -107,7 +107,7 @@ From there:
 ```
 /anton-core:summary           your daily briefing — what's due, what's on your plate
 /anton-core:recall --code     find a symbol by name instead of grepping
-/anton-core:impact            see everything a change to a function would touch
+/anton-core:code-graph        see everything a change to a function would touch
 ```
 
 ## Everyday commands
@@ -116,12 +116,11 @@ From there:
 | --- | --- |
 | Save a fact, decision, or preference | `/anton-core:save` |
 | Find anything you've saved | `/anton-core:recall` |
-| Correct something you saved | `/anton-core:update` |
+| Correct something you saved | `/anton-core:save` |
 | Pull action items out of notes or a transcript | `/anton-core:extract` |
 | Add a task or reminder | `/anton-core:tasks` |
 | Get a daily or weekly briefing | `/anton-core:summary` |
-| See who calls a function | `/anton-core:callers` |
-| See the blast radius of a change | `/anton-core:impact` |
+| See who calls a function, or the blast radius of a change | `/anton-core:code-graph` |
 | Open the browser dashboard | `/anton-core:dashboard` |
 | Check status / diagnose | `/anton-core:health` |
 

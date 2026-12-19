@@ -8,11 +8,6 @@ allowed-tools: Bash
 
 Walks a directory and sends each file through the same intake as `save`, in concurrent batches. Each imported file is tagged with its content hash, so a re-run skips what is already in and an interrupted run picks up where it stopped.
 
-## When to use
-
-- "import every markdown file in <dir>", "bulk import this folder", "ingest this directory"
-- Backfilling memory from an existing knowledge folder
-
 ## How
 
 Run the command that fits with Bash, then answer from what it prints. Never answer before it has run: what the store holds is unknown until it does.
@@ -23,7 +18,7 @@ anton item bulk-import --path <dir> [--recursive] [--dry-run] [--format json|jso
 
 Preview with `--dry-run` first and tell the operator the file count. `--recursive` walks subdirectories; `--format summary` gives one closing summary instead of a line per file. `--consolidate` builds the graph over the import straight after a clean run; without it, that happens in the daily pass.
 
-Batch large work: when the import spans many directories or repos, run them 10–15 per batch with a checkpoint file recording which are done, and never more than 50 in one session, so a long run fits in one session's context and an interrupted one resumes from its checkpoint.
+A re-run resumes from the content hashes; split a very large tree across sessions.
 
 ## Output
 

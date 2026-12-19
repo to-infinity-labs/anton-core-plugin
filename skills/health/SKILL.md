@@ -1,17 +1,12 @@
 ---
 name: health
-description: Checks whether Anton Core is working — memory store, code graph, search, extractor, infrastructure — and names the fix for anything broken. Use for 'run a health check', 'is anything broken', 'is it working' or after setup.
+description: Checks whether Anton Core itself is working — memory store, code graph, search, extractor — and names the fix for anything broken. Use for 'run an Anton Core health check', 'is my memory store broken', 'is Anton Core working' or after setup.
 allowed-tools: Bash
 ---
 
 ## What it does
 
 A read-only diagnostic over every subsystem. It rolls each check up into one severity (`healthy`, `warning`, `critical`) and records a row for the trend.
-
-## When to use
-
-- "run a health check", "is anything broken", "is it working", "system check"
-- Verifying an install after `setup`, or before a long session
 
 ## How
 

@@ -1,19 +1,12 @@
 ---
 name: dashboard
-description: Opens, reuses or stops the read-only browser dashboard. Use for 'open the dashboard', 'dashboard', 'show me the graph/memory/tasks in the browser' or 'stop the dashboard'.
+description: Opens, reuses or stops Anton Core's read-only browser dashboard. Use for 'open the Anton Core dashboard', 'show my memory graph in the browser', 'anton dashboard' or 'stop the anton dashboard'.
 allowed-tools: Bash, Read
 ---
 
 ## What it does
 
 Serves the read-only browser dashboard on `http://127.0.0.1:7777` without tying up a terminal. `anton dashboard --background` binds the port, hands it to a detached server stamped with the current session, and returns at once; the session-end hook stops that server when the session that started it ends. If a dashboard is already listening, the skill reuses it instead of starting a second one.
-
-## When to use
-
-- "dashboard", "open the dashboard", "show me the dashboard"
-- "show me the graph / memory / tasks / sessions in the browser"
-- "stop the dashboard", "kill the dashboard"
-- `dashboard [surface]`
 
 Surfaces and their paths: `overview` is `/`; `memory`, `repos`, `tasks`, `sessions`, `usage`, `improvements`, `health` and `graph` are `/<surface>`.
 

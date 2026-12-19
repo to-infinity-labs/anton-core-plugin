@@ -5,6 +5,26 @@ This file is the source of the notes published on each GitHub release.
 
 ## [Unreleased]
 
+## [6.0.0] - 2026-12-19
+
+### Breaking
+
+- **Eight slash commands are removed.** `/anton-core:callers`, `/anton-core:callees`, `/anton-core:impact` and `/anton-core:paths` are replaced by `/anton-core:code-graph`; `/anton-core:expand` by `/anton-core:recall`, which now reads hits in full; `/anton-core:update` and `/anton-core:relate` by `/anton-core:save`, which now corrects and links stored notes; `/anton-core:improvements` by `/anton-core:sessions`, which now reviews deep analysis's suggestions. Typing a removed name no longer runs anything; asking in plain words reaches the replacement (ACG-75).
+
+### Changed
+
+- **Seventeen skills where there were twenty-four.** `code-graph` answers who calls X, what X calls, what breaks if X changes and how A reaches B; `recall`, `save` and `sessions` absorb the removed commands listed under Breaking. Type `/anton-core:code-graph` or just ask. `remove` stays separate. The routing fragment (3.2.0, applied on the next session start) names the new skills, and the session-start improvements line points at `/anton-core:sessions` (ACG-75).
+- **Skill triggers name their own product.** `health`, `dashboard`, `usage`, `tasks`, `extract` and `share` no longer claim generic phrases such as "is it working", "dashboard" or "what did that cost", which collided with other tools and with ordinary questions. `cycles` no longer promises import cycles: the graph holds call and inheritance edges, not imports (ACG-75).
+- **`anton --help` lists every subcommand.** The `item` summary names `update`, and `maintenance` names `consolidate`, `calibrate` and `prune-edges`; `graph query transitive-walk` no longer names `explore`, which walks memory, not code (ACG-75).
+
+### Fixed
+
+- **Mined fixes are found by meaning, not only by words.** The patterns miner wrote each error and its fix with no vector, so recall's semantic search never returned them; one store had 1,198 such items, growing by 50–100 a day. The miner now embeds the nodes it writes after each pair is saved, through the same path a save takes: a node the embedder fails is tagged for `maintenance reindex` and writes an `EMBED_VECTOR_DROPPED` event, and a missing embedder is counted and logged. An error repeated with different line numbers or paths re-embeds its stored body, so its vector never lags the text. A repeat of an unchanged pair that already has vectors starts no embedder. `PATTERNS_MINED` reports the counts (`vectored`, `no_embedder`, `embed_skipped`, `embed_degraded`, `embed_errors`) (ACG-73).
+- **Existing items without vectors are embedded once after upgrade.** A new one-shot job, `backfill_item_vectors`, runs on the first daily maintenance pass and embeds every stored item that has content and no vector. It does nothing without a working embedder and runs again on later passes until one is available; an item the embedder fails is tagged for reindex, is not retried by this job, and does not hold it open. To backfill before the next daily pass, run `anton maintenance reindex --target knowledge` (ACG-73).
+- **A consolidation correction that gets no vector is reported.** Validate's corrections were tagged for reindex but wrote no `EMBED_VECTOR_DROPPED` event, so `report` never counted them; they now write it like any other save (ACG-73).
+- **Blast-radius on Codex skips edits that never run locally.** Codex 0.177 marks a patch it only reviews (`review_only`) and one whose target is on another filesystem (`tool_target_is_remote`). Blast-radius gave such a patch a hint and wrote a `blast_radius_log` row, which counted an edit that never ran or read a path that isn't local. Both now pass through with no hint and no row. The vendored Codex hook schemas are updated to 0.177.4 (#248).
+- **Re-saving unchanged content no longer starts the embedder.** When every chunk of an item was reused, the embedder was still called with an empty batch, which starts its sidecar (ACG-73).
+
 ## [5.3.0] - 2026-12-11
 
 ### Added
@@ -1298,7 +1318,8 @@ update and keeps its binary.
   session start-up message names the command that will actually clear a held
   update rather than one that cannot.
 
-[Unreleased]: https://github.com/to-infinity-labs/anton-core-plugin/compare/v5.3.0...HEAD
+[Unreleased]: https://github.com/to-infinity-labs/anton-core-plugin/compare/v6.0.0...HEAD
+[6.0.0]: https://github.com/to-infinity-labs/anton-core-plugin/compare/v5.3.0...v6.0.0
 [5.3.0]: https://github.com/to-infinity-labs/anton-core-plugin/compare/v5.2.1...v5.3.0
 [5.2.1]: https://github.com/to-infinity-labs/anton-core-plugin/compare/v5.2.0...v5.2.1
 [5.2.0]: https://github.com/to-infinity-labs/anton-core-plugin/compare/v5.1.0...v5.2.0

@@ -1,18 +1,12 @@
 ---
 name: usage
-description: Reports model-token spend — totals, dollar estimates, per-model and per-project splits, plan headroom — and audits a session's numbers. Use for 'how much have I spent on tokens this week', 'what did that cost', 'token usage' or 'how much headroom is left'.
+description: Reports model-token spend in dollars from Anton Core's ledger — totals, per-model and per-project splits, plan headroom — and audits a session. Use for 'how much have I spent on tokens this week', 'token spend by model' or 'audit this session's tokens'.
 allowed-tools: Bash
 ---
 
 ## What it does
 
 Reads the token-usage ledger that each session's end fills: totals, dollar estimates, per-model and per-project splits, main/subagent/aux lane shares, cache-hit ratio, and each harness's plan headroom. `doctor` recomputes a session from its transcript and says whether the ledger agrees; `span` measures a project straight from its live transcripts, so a running session counts before it reaches the ledger.
-
-## When to use
-
-- "how much have I spent this week", "what did last month cost", "token usage"
-- "how much headroom is left", "when does my limit reset"
-- "audit this session's tokens", "are these numbers right"
 
 ## How
 
@@ -37,7 +31,3 @@ Headroom is recorded per harness. A harness that does not report it natively rec
 Render, never dump the JSON. Dollars are estimates priced from a bundled list-price table plus the operator's `usage.pricing_overrides`: show them to the cent (`$2,904.01`), `<$0.01` below a cent, and a `null` figure as `n/a` with the `unpriced_models` beside it — never as zero. Headroom is one line per harness and window with its percentage and reset time; a reading older than 30 minutes is `stale`, a window past its reset prints `—`, and with no `headroom` key say it is unknown, never 0%. `doctor` gives a `result` of `match`, `drift`, `missing_ledger_rows` or `missing_transcript`.
 
 Contract: `usage-stats`, `usage-doctor`, `usage-span`, `item-extract` in the anton-core CLI contract.
-
-## See also
-
-- [`sessions`](../sessions/SKILL.md) — per-session activity (main transcript only).

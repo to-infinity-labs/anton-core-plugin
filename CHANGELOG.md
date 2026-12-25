@@ -5,6 +5,30 @@ This file is the source of the notes published on each GitHub release.
 
 ## [Unreleased]
 
+## [6.1.0] - 2026-12-25
+
+### Added
+
+- **Claude Haiku 5.5 is priced, at both of its tiers.** Usage reports left Haiku 5.5 sessions unpriced. A request whose prompt (input plus cache read plus cache write) is over 100,000 tokens costs 5x on every rate, so the ledger now records per request whether it crossed that line, in a new `long_context` column (ACG-76).
+- **Fast mode, US-only inference and batch are priced.** A fast-mode request costs its model's fast multiplier (2x on Opus 5.5, Opus 5, Opus 4.8 and Fable/Mythos 5.2; 6x on Opus 4.6 and 4.7, at their last published rate), a US-only request 1.1x on the models that charge it, and a batch request half; they stack. The ledger records each request's speed and a new `inference_geo` column (ACG-76).
+- **Seven OpenAI models are priced.** `gpt-6.3-astra`, `gpt-6.2-astra`, `gpt-6-astra`, `gpt-6.1-sol`, `gpt-6-sol`, `gpt-6.1-terra` and `gpt-6-luna`, from OpenAI's Standard table (ACG-76).
+- **Claude Opus 5.6 and Sonnet 5.6 are priced.** Sessions on either were unpriced. Opus 5.6 is $4 input and $20 output per million tokens with cache reads at $0.20, and carries the 2x fast-mode price; Sonnet 5.6 is $2 and $10 with cache reads at $0.10 (ACG-78).
+
+### Changed
+
+- **Background jobs run on Claude 5.6.** Extraction, scanned-PDF reading, session summaries, edge judging and validation default to Sonnet 5.6, and theme synthesis and deep analysis to Opus 5.6, all still at low effort. A model you set in config still wins. Opus 5.6 requires 30-day data retention: an organization under zero data retention should set `dream.synthesis_model` and `session_intelligence.deep_analysis_model` to `claude-opus-5-5` (ACG-78).
+- **`usage doctor` diff entries carry `long_context`, `speed` and `inference_geo`.** The audit compares at the ledger's new grain, and text mode shows those dimensions only when set, as `[long fast us]`. Tokens that only moved between those dimensions are a re-split, not lost evidence, so they repair without `--accept-shrink`. Sessions extracted before this release audit as drift wherever a request was long, fast or US-only: run `anton usage doctor --all --repair` once to re-split them (ACG-76).
+- **Summaries on Haiku 5.5 size their transcript to its tiers.** The summarize budget counts the call's fixed prompt and, on a model with a long-context tier, prices a transcript past the threshold at long rates, so a cap is not overrun by a prompt that crosses it (ACG-76).
+- **Background jobs on Codex run on your login's default model.** No `*.codex_model` has a default any more: unset, the job sends no model and Codex runs the default for your login, so a change to Codex's model list no longer breaks every job. The run is priced, and its spend cap metered, at the model `codex app-server` names as that default. A model you set still pins (ACG-77).
+
+### Fixed
+
+- **A background call whose output never matched its schema is a failure, not a refusal.** Claude can end such a call normally with the stop reason `schema_enforcement_failed`. It was read as the model declining, which saved an empty session summary, permanently rejected an import's content and settled an edge pair as refused; it is now recorded as schema-invalid, with its cost, and the content is offered again (ACG-78).
+- **Sonnet 5.5 cache reads are priced at $0.10 per million tokens**, where the table had $0.20 (ACG-78).
+- **A retried or compacted request is counted once per attempt, on the model that served it.** A message the API answered with a fallback model or after compaction carried only its last attempt in the top-level usage; the ledger now reads every attempt (ACG-76).
+- **Codex 0.179 hook payloads validate.** The vendored Codex hook schemas are updated to 0.179.0, which adds `workspace_roots` to `PreToolUse` and `PostToolUse` (#255).
+- **`gpt-5.6-sol` is priced at OpenAI's current rate**, $5 input and $30 output per million tokens, where the table had $4 and $20 (ACG-76).
+
 ## [6.0.0] - 2026-12-19
 
 ### Breaking
@@ -1318,7 +1342,8 @@ update and keeps its binary.
   session start-up message names the command that will actually clear a held
   update rather than one that cannot.
 
-[Unreleased]: https://github.com/to-infinity-labs/anton-core-plugin/compare/v6.0.0...HEAD
+[Unreleased]: https://github.com/to-infinity-labs/anton-core-plugin/compare/v6.1.0...HEAD
+[6.1.0]: https://github.com/to-infinity-labs/anton-core-plugin/compare/v6.0.0...v6.1.0
 [6.0.0]: https://github.com/to-infinity-labs/anton-core-plugin/compare/v5.3.0...v6.0.0
 [5.3.0]: https://github.com/to-infinity-labs/anton-core-plugin/compare/v5.2.1...v5.3.0
 [5.2.1]: https://github.com/to-infinity-labs/anton-core-plugin/compare/v5.2.0...v5.2.1
